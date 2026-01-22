@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", "Arial Rounded MT Bold", sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #e6ccff);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      width: 380px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #c77dff;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .buttons {
+      position: relative;
+      height: 100px;
+    }
+
+    button {
+      font-size: 1rem;
+      padding: 0.8rem 1.7rem;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    #yesBtn {
+      background: #c77dff;
+      color: white;
+      z-index: 2;
+      position: relative;
+    }
+
+    #noBtn {
+      background: #ddd;
+      position: absolute;
+      left: 180px;
+      top: 0;
+      z-index: 1;
+    }
+
+    /* YES PAGE */
+    .yes-page {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #f3d1ff, #ffd6e8);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 5;
+    }
+
+    .yes-page h1 {
+      font-size: 2.5rem;
+      color: #6a00f4;
+    }
+
+    .yes-page p {
+      font-size: 1.2rem;
+      max-width: 400px;
+      color: #333;
+    }
+
+    .kuromi {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* HEARTS */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 1.5rem;
+      animation: floatUp 2.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-600px) scale(1.8);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- QUESTION CARD -->
+  <div class="card" id="card">
+    <h1>💗 Hai Pumpkin 💗</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💜</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <!-- YES PAGE -->
+  <div class="yes-page" id="yesPage">
+    <div class="kuromi">🖤˗ˏˋ ꒰ ♡ ꒱ ˎˊ˗🎀</div>
+    <h1>YAYYYY!!!</h1>
+    <p>
+      Kuromi approves 💜<br><br>
+      You’re officially my Valentine and I can’t wait to spend it with you 💕  
+    </p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+    const yesPage = document.getElementById("yesPage");
+
+    // Make "No" run away
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 220;
+      const y = Math.random() * 60;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // YES CLICK
+    yesBtn.addEventListener("click", () => {
+      explodeHearts();
+      setTimeout(() => {
+        card.style.display = "none";
+        yesPage.style.display = "flex";
+      }, 700);
+    });
+
+    // HEART EXPLOSION
+    function explodeHearts() {
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = Math.random() > 0.5 ? "💜" : "💖" : "🖤";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = 16 + Math.random() * 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 2500);
+      }
+    }
+  </script>
+
+</body>
+</html>
